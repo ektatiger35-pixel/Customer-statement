@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CUSTOMER AGING STATEMENT</title>
+<style>
+*{box-sizing:border-box;font-family:Inter,Arial,sans-serif}
+body{margin:0;min-height:100vh;color:#fff;overflow-x:hidden;background:#020617}
+.bg{position:fixed;inset:0;z-index:-1;background:#020617;overflow:hidden}
+.bg:before{content:"";position:absolute;inset:-50%;background:repeating-linear-gradient(115deg,transparent 0 40px,rgba(255,215,0,.18) 40px 42px,transparent 42px 90px,rgba(0,255,255,.15) 90px 92px,transparent 92px 140px,rgba(255,255,255,.12) 140px 142px,transparent 142px 200px)}
+.bg:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(2,6,23,.2),rgba(2,6,23,.85)),radial-gradient(circle at 50% 0%,rgba(255,215,0,.35),transparent 45%),radial-gradient(circle at 90% 90%,rgba(0,255,255,.28),transparent 40%)}
+.wrap{max-width:1180px;margin:0 auto;padding:18px 14px 40px;position:relative;z-index:1}
+.title-box{text-align:center;width:100%;max-width:100%;overflow:hidden;padding:0 2px;box-sizing:border-box}
+#mainTitle{display:block;white-space:nowrap!important;font-weight:900;letter-spacing:1px;text-transform:uppercase;color:#fff;font-size:clamp(18px,3.6vw,34px)!important;line-height:1.1}
+.header-one-line{display:flex!important;flex-wrap:nowrap!important;justify-content:center!important;align-items:center!important;gap:4px!important;width:100%;max-width:100%;box-sizing:border-box;white-space:nowrap!important;overflow:hidden;font-size:clamp(7px,1.25vw,11px);margin-top:5px;text-shadow:0 2px 10px #000}
+.header-one-line .plain-text{flex:1 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#fff;font-weight:600;text-align:right}
+.header-one-line .save-tag{display:inline-flex!important;align-items:center;justify-content:center;white-space:nowrap!important;flex-shrink:0;padding:3px 6px!important;font-size:clamp(7px,1.25vw,10px)!important;border-radius:999px;line-height:1.2}
+.print-header{display:none}
+.login-overlay{position:fixed;inset:0;z-index:100;background:rgba(2,6,23,.95);backdrop-filter:blur(8px);display:flex;align-items:center;justify-content:center;padding:16px}
+.login-overlay.hidden{display:none}
+.login-box{background:#fff;color:#111;width:100%;max-width:420px;border-radius:20px;padding:24px;text-align:center;box-shadow:0 20px 60px rgba(0,0,0,.6)}
+.login-box h1{margin:0 0 4px;font-size:22px}
+.login-box p{margin:0 0 16px;color:#666;font-size:13px}
+.login-box input{width:100%;padding:12px 14px;border-radius:12px;border:1px solid #cbd5e1;outline:none;margin-bottom:10px;font-size:14px}
+.login-box input:focus{border-color:#0e7490}
+.login-error{display:none;background:#fef2f2;color:#7f1d1d;padding:10px;border-radius:10px;font-size:13px;font-weight:700;margin-bottom:10px}
+.login-error.show{display:block}
+.login-success{display:none;background:#dcfce7;color:#065f46;padding:10px;border-radius:10px;font-size:13px;font-weight:700;margin-bottom:10px}
+.login-success.show{display:block}
+.login-tabs{display:flex;gap:8px;margin-bottom:14px}
+.login-tabs button{flex:1;padding:10px;border:none;border-radius:999px;font-weight:800;cursor:pointer;background:#e2e8f0}
+.login-tabs button.active{background:#FFD700;color:#000}
+.user-list{font-size:12px;color:#666;margin-top:10px;line-height:1.6}
+.user-pill{background:#FFD700;color:#000;padding:6px 12px;border-radius:999px;font-size:12px;font-weight:800;white-space:nowrap}
+.controls{background:rgba(255,255,255,.12);backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,.4);border-radius:16px;padding:12px;display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:16px 0}
+.controls label{font-size:12px;font-weight:700}
+.controls input{padding:9px 10px;border-radius:10px;border:none;outline:none}
+.add-box{background:#fff;color:#111;border-radius:16px;padding:14px;margin:12px 0}
+.add-box h3{margin:0 0 10px;font-size:15px}
+.add-row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:10px}
+.add-row input{padding:10px 12px;border-radius:10px;border:1px solid #cbd5e1;outline:none;flex:1;min-width:150px}
+.add-row label{font-size:12px;font-weight:700}
+.btn{border:none;padding:10px 16px;border-radius:999px;font-weight:800;cursor:pointer}
+.btn-green{background:#FFD700;color:#000}.btn-blue{background:#fff;color:#000}.btn-red{background:#ff1744;color:#fff}.btn-dark{background:#111;color:#fff}
+.btn-small{padding:5px 10px;font-size:11px}
+.btn-edit{background:#0ea5e9;color:#fff}
+.btn-update{background:#16a34a!important;color:#fff!important;box-shadow:0 0 0 2px #16a34a,0 0 15px #22c55e!important}
+.btn-confirm{background:#7f1d1d!important;color:#fff!important;box-shadow:0 0 0 2px #ff1744,0 0 15px #ff1744!important;animation:blink .6s infinite}
+@keyframes blink{0%,100%{transform:scale(1)}50%{transform:scale(1.05)}}
+.edit-banner{display:none;background:#e0f2fe;border:2px solid #0ea5e9;color:#075985;padding:10px 12px;border-radius:12px;margin-bottom:10px;font-weight:800;font-size:13px}
+.edit-banner.show{display:block}
+.change-box{display:none;background:#fff;color:#111;border-radius:16px;padding:14px;margin:12px 0}
+.change-box.show{display:block}
+.card{background:rgba(255,255,255,.97);color:#111;border-radius:18px;overflow:hidden;box-shadow:0 20px 50px rgba(0,0,0,.5)}
+.card-head{background:linear-gradient(90deg,#0f172a,#0e7490,#a16207);color:#fff;padding:10px 12px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+.card-head h2{margin:0;font-size:15px}
+.table-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch}
+table{width:100%;border-collapse:collapse}th{background:#fef08a;color:#111;padding:12px;text-align:left;font-size:13px}td{padding:10px 12px;border-bottom:1px solid #e5e7eb;font-size:14px}td.num{text-align:right;font-weight:700}th.num{text-align:right}
+th.center-col,td.center-col{text-align:center!important}
+th.left-col,td.left-col{text-align:left!important}
+tr:hover td{background:#fefce8}
+tr.editing-highlight td{background:#e0f2fe!important;border-top:2px solid #0ea5e9;border-bottom:2px solid #0ea5e9}
+input.cell{width:100%;padding:8px;border:1px solid #cbd5e1;border-radius:8px;font-weight:600}
+.excel-table th{padding:6px 8px!important;font-size:12px!important;line-height:1.2}
+.excel-table td{padding:5px 8px!important;font-size:12px!important;line-height:1.3;white-space:nowrap}
+.excel-table td.company-name{font-size:12px!important;font-weight:800}
+.excel-table .code-badge{padding:3px 10px!important;font-size:11px!important}
+.excel-table .badge{white-space:nowrap!important;padding:3px 7px!important;font-size:10px!important;letter-spacing:.2px;display:inline-block}
+.excel-table .totalRow td{font-size:13px!important;padding:6px 8px!important}
+.totalRow td{background:#0f172a!important;color:#FFD700!important;font-weight:900;font-size:16px}
+.badge{padding:5px 9px;border-radius:999px;font-size:11px;font-weight:800;white-space:nowrap}.b-green{background:#dcfce7}.b-yellow{background:#fef9c3}.b-orange{background:#ffedd5}.b-red{background:#fecaca}
+.detail{margin-top:16px;display:none}.detail.open{display:block}
+.kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:16px 0}
+.kpi{position:relative;overflow:hidden;background:#fff;color:#111;border-radius:12px;padding:14px 14px 12px;border:1px solid #e2e8f0;box-shadow:0 8px 20px rgba(0,0,0,.30);min-height:108px}
+.kpi-top{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}
+.kpi-label{font-size:11px;font-weight:800;color:#64748b;text-transform:uppercase;letter-spacing:.4px;line-height:1.3}
+.kpi-company{font-size:13px!important;font-weight:900!important;color:#111!important;text-transform:none!important;letter-spacing:0!important;display:block;margin-top:2px;line-height:1.2;white-space:normal;word-break:break-word}
+.kpi-icon{font-size:18px;opacity:.35;flex-shrink:0}
+.bar-row{display:flex;align-items:center;gap:8px;margin-top:10px}
+.bar-track{flex:1;height:20px;background:#eef2f7;border-radius:3px;overflow:hidden;position:relative;box-shadow:inset 0 1px 3px rgba(0,0,0,.15)}
+.bar-fill{height:100%;width:0%;border-radius:3px;transition:width 1s ease;background:linear-gradient(180deg,#7dd3fc 0%,#38bdf8 18%,#0284c7 50%,#0369a1 78%,#075985 100%);box-shadow:0 2px 6px rgba(2,132,199,.45),inset 0 2px 0 rgba(255,255,255,.65),inset 0 -3px 0 rgba(0,0,0,.18);position:relative}
+.bar-fill:after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(180deg,rgba(255,255,255,.35) 0 2px,transparent 2px 5px)}
+.bar-fill.red{background:linear-gradient(180deg,#fca5a5 0%,#f87171 18%,#dc2626 50%,#b91c1c 78%,#7f1d1d 100%);box-shadow:0 2px 6px rgba(220,38,38,.45),inset 0 2px 0 rgba(255,255,255,.65),inset 0 -3px 0 rgba(0,0,0,.18)}
+.bar-fill.green{background:linear-gradient(180deg,#86efac 0%,#4ade80 18%,#16a34a 50%,#15803d 78%,#14532d 100%);box-shadow:0 2px 6px rgba(22,163,74,.45),inset 0 2px 0 rgba(255,255,255,.65),inset 0 -3px 0 rgba(0,0,0,.18)}
+.bar-fill.orange{background:linear-gradient(180deg,#fdba74 0%,#fb923c 18%,#ea580c 50%,#c2410c 78%,#7c2d12 100%);box-shadow:0 2px 6px rgba(234,88,12,.45),inset 0 2px 0 rgba(255,255,255,.65),inset 0 -3px 0 rgba(0,0,0,.18)}
+.bar-fill.purple{background:linear-gradient(180deg,#c4b5fd 0%,#a78bfa 18%,#7c3aed 50%,#6d28d9 78%,#4c1d95 100%);box-shadow:0 2px 6px rgba(124,58,237,.45),inset 0 2px 0 rgba(255,255,255,.65),inset 0 -3px 0 rgba(0,0,0,.18)}
+.bar-fill.gold{background:linear-gradient(180deg,#fde68a 0%,#facc15 18%,#eab308 50%,#ca8a04 78%,#854d0e 100%);box-shadow:0 2px 6px rgba(234,179,8,.45),inset 0 2px 0 rgba(255,255,255,.65),inset 0 -3px 0 rgba(0,0,0,.18)}
+.bar-value{font-size:14px;font-weight:900;color:#111;white-space:nowrap;min-width:78px;text-align:right;line-height:1.1}
+.bar-value.small{font-size:12px;min-width:68px}
+.kpi-sub{font-size:11px;color:#94a3b8;font-weight:600;margin-top:8px;line-height:1.3;white-space:normal}
+.empty-box{text-align:center;padding:20px;color:#666;font-size:13px}
+/* ===== MS WORD ARROW ➡ ===== */
+.arrow{color:#0e7490;font-weight:900;margin-right:6px;font-family:"Segoe UI Symbol","Segoe UI",Arial,sans-serif;font-size:14px}
+.st-head{background:#0f766e;color:#fff;text-align:center;padding:14px}
+.st-head h1{margin:0;font-size:22px;letter-spacing:1px}
+.st-head p{margin:2px 0 0;font-size:12px;opacity:.9}
+.st-info{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;padding:12px 14px;background:#f0fdfa;font-size:13px}
+.st-info b{color:#0f766e}
+.st-table{min-width:1080px}
+.st-table th{background:#0f766e!important;color:#fff!important;font-size:11px;text-align:center;padding:8px 6px;white-space:nowrap}
+.st-table td{text-align:center;font-size:12px;padding:8px 6px;white-space:nowrap}
+.st-table td.num{text-align:right}
+.st-total td{background:#0f766e!important;color:#fff!important;font-weight:900}
+.b-not{background:#dcfce7}.b-130{background:#fef9c3}.b-3160{background:#ffedd5}.b-6190{background:#fecaca}.b-90{background:#fda4af}
+.save-tag{background:#dcfce7;color:#065f46;padding:5px 10px;border-radius:999px;font-size:11px;font-weight:800}
+.confirm-bar{display:none;background:#fef2f2;border:2px solid #ff1744;color:#7f1d1d;padding:12px 14px;border-radius:12px;margin:10px 0;font-weight:800;font-size:13px;text-align:center}
+.confirm-bar.show{display:block}
+.confirm-bar .btn{margin:6px 4px 0}
+.error-box{display:none;background:#fef2f2;border:2px solid #ff1744;color:#7f1d1d;padding:10px 14px;border-radius:12px;margin:10px 0;font-weight:800;font-size:13px;text-align:center}
+.error-box.show{display:block}
+.code-badge{background:#e0f2fe;color:#075985;padding:6px 14px;border-radius:999px;font-size:13px;font-weight:800;white-space:nowrap;display:inline-block;min-width:70px;text-align:center}
+.auto-tag{background:#dcfce7;color:#065f46;padding:2px 7px;border-radius:999px;font-size:10px;font-weight:800}
+.company-name{font-weight:800;font-size:14px;text-align:left}
+.username-wrap,.printUser,.print-user-line{display:none!important}
+@media(max-width:700px){.kpis{grid-template-columns:1fr 1fr}#mainTitle{font-size:clamp(17px,5.2vw,24px)!important;letter-spacing:0}.header-one-line{gap:3px!important;font-size:8px!important}.bar-value{min-width:62px;font-size:12px}}
+@media print{
+  body{background:#fff!important;color:#000!important}
+  .bg,.title-box,.controls,.kpis,.no-print,.formula-line,.detail-form,.empty-box,.add-box,.confirm-bar,.error-box,.login-overlay,.change-box{display:none!important}
+  .print-header{display:flex!important;justify-content:space-between;align-items:flex-start;text-align:left;margin-bottom:10px;color:#000;border-bottom:2px solid #0f766e;padding-bottom:8px}
+  .print-header h1{margin:0;font-size:20px}
+  .print-header p{margin:2px 0 0;font-size:11px;color:#555}
+  .print-datetime{text-align:right;font-size:12px;font-weight:800;color:#000;white-space:nowrap;line-height:1.5}
+  .print-datetime span{font-weight:400;color:#555;font-size:11px}
+  .wrap{max-width:100%!important;padding:0!important}
+  .card{box-shadow:none!important;border:1px solid #000!important;border-radius:0!important;overflow:visible!important}
+  .card-head{background:#0f766e!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .action-col,.status-col{display:none!important}
+  .totalRow td{background:#0f766e!important;color:#fff!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .detail{display:block!important}
+  .table-wrap{overflow:visible!important}
+  .st-table{min-width:0!important;width:100%!important;table-layout:fixed}
+  .st-table th{font-size:8.5px!important;padding:5px 2px!important;white-space:normal!important;word-break:break-word}
+  .st-table td{font-size:9px!important;padding:5px 2px!important;white-space:normal!important;word-break:break-word}
+  .st-head,.st-table th,.st-total td{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  @page{size:landscape;margin:8mm}
+}
+</style></head>
+<body><div class="bg"></div>
+
+<div id="loginOverlay" class="login-overlay">
+<div class="login-box">
+<h1>Customer Aging Statement</h1>
+<p id="loginSub">Login with your Username and Password. Your saved data will be restored.</p>
+<div class="login-tabs">
+<button id="tabLogin" class="active" onclick="switchTab('login')">Login</button>
+<button id="tabSignup" onclick="switchTab('signup')">Create Account</button>
+</div>
+<div id="loginError" class="login-error"></div>
+<div id="loginSuccess" class="login-success"></div>
+<input id="loginUser" placeholder="Username (e.g. ahmed)" autocomplete="username">
+<input id="loginPass" type="password" placeholder="Password (min 4 characters)" autocomplete="current-password" onkeydown="if(event.key==='Enter') doLogin()">
+<button class="btn btn-green btn-full" id="loginBtn" onclick="doLogin()">Login - Open My Data</button>
+<div class="user-list" id="userList">No account yet. Create one from the Create Account tab.</div>
+<p style="font-size:11px;color:#999;margin:12px 0 0">Each user has separate saved data. Login with the same Username to restore your old data.</p>
+</div>
+</div>
+
+<div class="wrap">
+<div class="print-header"><div><h1>Customer Aging Statement</h1><p>Outstanding Receivables Summary</p></div><div class="print-datetime"><span>Date and Time</span><br><span id="printDateTime">-</span><br><span id="printDateTime2" style="font-weight:400">-</span></div></div>
+
+<div class="title-box">
+<div id="mainTitle">Customer Receivable Statement</div>
+<div class="header-one-line">
+<span class="plain-text">AGING STATEMENT - OUTSTANDING SUMMARY - <span id="today"></span></span>
+<span class="save-tag">AUTO SAVE ON</span>
+</div>
+</div>
+
+<div class="controls no-print">
+<label>Search <input id="search" placeholder="Search Company / Code..." oninput="render()"></label>
+<label>Month <input type="month" id="monthFilter" onchange="render()"></label>
+<button class="btn btn-blue" onclick="exportCSV()">Export CSV</button>
+<button class="btn btn-dark" onclick="doPrint()">Print</button>
+<button class="btn btn-red" id="clearAllBtn" onclick="showClearAllConfirm()">Clear My Data</button>
+<button class="btn btn-green" onclick="toggleChangeBox()">Change Password</button>
+<button class="btn btn-dark" id="toggleDeleteBtn" onclick="toggleDelete()">Show Delete</button>
+<button class="btn btn-dark" onclick="doLogout()">Logout</button>
+</div>
+
+<div id="changeBox" class="change-box no-print">
+<h3 style="margin:0 0 10px">Change Password</h3>
+<div class="add-row">
+<input id="oldPass" type="password" placeholder="Old Password">
+<input id="newPass" type="password" placeholder="New Password (min 4)">
+<button class="btn btn-green" onclick="doChangeLogin()">Save New Password</button>
+<button class="btn btn-dark" onclick="toggleChangeBox()">Cancel</button>
+</div>
+<p id="changeMsg" style="font-size:12px;font-weight:800;color:#0e7490;margin:0"></p>
+</div>
+
+<div id="clearAllBar" class="confirm-bar no-print">DO YOU WANT TO DELETE ONLY YOUR DATA?<br>Other users data will remain safe. If you are sure, click YES.<br><button class="btn btn-red" onclick="doClearAllNow()">YES - DELETE MY DATA ONLY</button> <button class="btn btn-dark" onclick="hideClearAllConfirm()">CANCEL - Go Back</button></div>
+<div id="confirmBar" class="confirm-bar no-print">Are you sure you want to delete? Click the same Delete button again. Otherwise it will cancel in 5 seconds.</div>
+<div id="errorBar" class="error-box no-print"></div>
+
+<div class="add-box no-print">
+<h3>STEP 1: Add New Company - Each Company Must Have A Different Customer Code</h3>
+<div class="add-row">
+<input id="newName" placeholder="Enter Company Name here...">
+<input id="newCode" placeholder="Customer Code - Must be UNIQUE (e.g. CUST-001)">
+<input id="newBal" type="number" placeholder="Balance Due (AED) - Leave blank, auto from Invoice">
+<button class="btn btn-green" onclick="addCompany()">+ Add Company</button>
+<span id="addMsg" style="font-size:12px;font-weight:800;color:#0e7490"></span>
+</div>
+
+<h3>STEP 2: Add Invoice - Auto Due Date + Auto Days Overdue</h3>
+<div id="editBanner" class="edit-banner">EDITING SAVED INVOICE: <span id="editBannerText">-</span> - Change values below and press UPDATE INVOICE. <button class="btn btn-dark btn-small" onclick="cancelEditInvoice()" style="margin-left:8px">Cancel Edit</button></div>
+
+<div class="add-row">
+<label>Statement Date <input type="date" id="stmtDate" value="" onchange="saveAll();renderInvoices();calcPreview()"></label>
+<label>Customer Code (Locked) <input id="custCodeDisplay" placeholder="Select Company First" readonly style="background:#f1f5f9;font-weight:800"></label>
+<label>Invoice No <input id="invNo" placeholder="INV-"></label>
+<label>Invoice Date <input type="date" id="invDate" onchange="autoDueDate();calcPreview()"></label>
+<label>Due Days <input type="number" id="dueDays" value="30" min="0" oninput="autoDueDate();calcPreview()" title="Credit Days - Due Date will auto-calculate"></label>
+<label>Due Date <span class="auto-tag">AUTO</span> <input type="date" id="dueDate" onchange="calcPreview();syncDueDaysFromDates()"></label>
+<label>Invoice Amount <input type="number" id="invAmt" placeholder="0.00" oninput="calcPreview()"></label>
+<label>Amount Paid <input type="number" id="paidAmt" placeholder="0.00" oninput="calcPreview()"></label>
+<button class="btn btn-green" id="addInvoiceBtn" onclick="addInvoiceFromTop()">+ Add Invoice</button>
+<button class="btn btn-dark" id="cancelEditBtn" onclick="cancelEditInvoice()" style="display:none">Cancel Edit</button>
+</div>
+<p style="font-size:12px;margin:0;color:#0e7490"><b>Live Preview:</b> Due Date = Invoice Date + Due Days &nbsp;|&nbsp; Outstanding = Invoice - Paid = <b><span id="prevOut">0.00</span></b> | Days Overdue = Statement Date - Due Date = <b><span id="prevDays">0</span></b></p>
+</div>
+
+<div class="kpis no-print">
+<div class="kpi"><div class="kpi-top"><div><div class="kpi-label">Total Companies</div></div><span class="kpi-icon">🏢</span></div><div class="bar-row"><div class="bar-track"><div class="bar-fill gold" id="bar1" style="width:0%"></div></div><div class="bar-value" id="kCount">0</div></div><div class="kpi-sub" id="kCountSub">No companies yet</div></div>
+<div class="kpi"><div class="kpi-top"><div><div class="kpi-label">Total Payable Amount (AED) = Sum All</div></div><span class="kpi-icon">💰</span></div><div class="bar-row"><div class="bar-track"><div class="bar-fill" id="bar2" style="width:0%"></div></div><div class="bar-value small" id="kTotal">0.00</div></div><div class="kpi-sub" id="kTotalSub">Total of all balances</div></div>
+<div class="kpi"><div class="kpi-top"><div><div class="kpi-label">Highest Due</div><span class="kpi-company" id="kMaxName">-</span></div><span class="kpi-icon">🔥</span></div><div class="bar-row"><div class="bar-track"><div class="bar-fill orange" id="bar3" style="width:0%"></div></div><div class="bar-value small" id="kMax">-</div></div><div class="kpi-sub" id="kMaxSub">Highest balance company</div></div>
+<div class="kpi"><div class="kpi-top"><div><div class="kpi-label">Zero Balance</div></div><span class="kpi-icon">✅</span></div><div class="bar-row"><div class="bar-track"><div class="bar-fill green" id="bar4" style="width:0%"></div></div><div class="bar-value" id="kZero">0</div></div><div class="kpi-sub" id="kZeroNames">No zero balance company</div></div>
+<div class="kpi"><div class="kpi-top"><div><div class="kpi-label">Total Days Overdue</div></div><span class="kpi-icon">⏰</span></div><div class="bar-row"><div class="bar-track"><div class="bar-fill red" id="bar5" style="width:0%"></div></div><div class="bar-value" id="kDays">0 Days</div></div><div class="kpi-sub" id="kDaysSub">All invoices overdue days</div></div>
+<div class="kpi"><div class="kpi-top"><div><div class="kpi-label">Due Date - Next Due</div><span class="kpi-company" id="kDueName">-</span></div><span class="kpi-icon">📅</span></div><div class="bar-row"><div class="bar-track"><div class="bar-fill purple" id="bar6" style="width:0%"></div></div><div class="bar-value small" id="kDueDate">-</div></div><div class="kpi-sub" id="kDueSub">Due amount for next due date</div></div>
+</div>
+
+<div class="card"><div class="card-head"><h2>Company Name | Customer Code | Balance Due</h2><small class="no-print">Click on Company Name to open its Statement &nbsp;|&nbsp; <span id="deleteHint">Delete Hidden - Press Show Delete</span></small></div>
+<div class="table-wrap"><table class="excel-table"><thead><tr><th class="left-col">Company Name</th><th class="center-col">Customer Code</th><th class="num">Balance Due (AED)</th><th class="status-col">Status</th><th class="action-col" id="actionHead">Action</th></tr></thead><tbody id="tbody"></tbody><tfoot><tr class="totalRow"><td class="left-col">Total Payable = Sum (Balance Due)</td><td class="center-col"></td><td style="text-align:right" id="grandTotal">0.00</td><td class="status-col"></td><td class="action-col"></td></tr></tfoot></table></div>
+<div id="emptyMsg" class="empty-box">No Company Added Yet.<br>Add a Company in STEP 1 above, then add an Invoice in STEP 2.</div>
+</div>
+
+<div id="detailBox" class="card detail"><div class="st-head"><h1>CUSTOMER AGING STATEMENT</h1><p>Outstanding Receivables Summary</p></div>
+<div class="st-info">
+<div>Customer Name: <b id="dName">-</b><br>Customer Code: <b id="dCode">-</b></div>
+<div>Statement Date: <b id="dStmtDate">-</b><br>Prepared By: <b>(Accounts Receivable)</b></div>
+<div>Currency: <b>AED</b> &nbsp; <b id="dTotalTop" style="font-size:16px">0.00</b><br><button class="btn btn-blue no-print" onclick="closeDetail()">Close X</button> <button class="btn btn-red no-print" id="clearInvBtn" onclick="confirmClearInvoices(this)">Clear Invoices</button></div>
+</div>
+<div style="padding:0"><div class="table-wrap">
+<table class="st-table"><thead><tr><th>Invoice No.</th><th>Invoice Date</th><th>Due Date</th><th class="num">Invoice Amount (AED)</th><th class="num">Amount Paid (AED)</th><th class="num">Outstanding (AED)</th><th>Days Overdue</th><th>Not Due</th><th>1-30 Days</th><th>31-60 Days</th><th>61-90 Days</th><th>90+ Days</th><th class="no-print">Edit</th><th class="no-print">Del</th></tr></thead><tbody id="invBody"></tbody><tfoot><tr class="st-total"><td colspan="3">TOTAL OUTSTANDING</td><td class="num" id="tInv">0.00</td><td class="num" id="tPaid">0.00</td><td class="num" id="tOut">0.00</td><td id="tDays">0</td><td class="num" id="tB0">-</td><td class="num" id="tB1">-</td><td class="num" id="tB2">-</td><td class="num" id="tB3">-</td><td class="num" id="tB4">-</td><td class="no-print"></td><td class="no-print"></td></tr></tfoot></table>
+</div>
+<p class="formula-line no-print" style="font-size:13px;color:#555;padding:0 14px 14px"><b>Saved Invoice Edit:</b> Press <b>Edit</b> on any Saved Invoice. It will open in STEP 2 form above. Change it and press <b>Update Invoice</b>.</p>
+</div></div>
+<p class="no-print" style="text-align:center;font-size:12px;opacity:.8;margin-top:14px">Data Saved For This User Only</p>
+</div>
+<script>
+let currentUser="";let loginMode="login";let showDelete=false;let showUsername=false;
+function getUsers(){try{return JSON.parse(localStorage.getItem('aging_users')||'{}')}catch(e){return {}}}
+function saveUsers(u){localStorage.setItem('aging_users', JSON.stringify(u))}
+function userKey(){return 'aging_data_'+currentUser.toLowerCase()}
+function setUserEverywhere(){try{document.querySelectorAll('.printUser').forEach(el=>el.textContent=currentUser||'-');let p=document.getElementById('userPill');if(p)p.textContent=currentUser||'-';}catch(e){}}
+function showLoginError(msg){let e=document.getElementById('loginError');e.textContent=msg;e.classList.add('show');document.getElementById('loginSuccess').classList.remove('show')}
+function showLoginSuccess(msg){let s=document.getElementById('loginSuccess');s.textContent=msg;s.classList.add('show');document.getElementById('loginError').classList.remove('show')}
+function refreshUserList(){let users=getUsers();let names=Object.keys(users);document.getElementById('userList').innerHTML=names.length?"Saved Users: <b>"+names.join(", ")+"</b><br>Login with your Username to restore your old data.":"No account yet. Create one from the Create Account tab.";}
+function switchTab(mode){loginMode=mode;document.getElementById('tabLogin').classList.toggle('active',mode==='login');document.getElementById('tabSignup').classList.toggle('active',mode==='signup');document.getElementById('loginBtn').textContent=mode==='login'?"Login - Open My Data":"Create Account and Login";document.getElementById('loginSub').textContent=mode==='login'?"Login with your Username and Password. Your saved data will be restored.":"Create a new Username and Password. Data for this user will be saved separately.";}
+function doLogin(){let u=document.getElementById('loginUser').value.trim();let p=document.getElementById('loginPass').value.trim();if(!u){showLoginError("Please enter Username.");return}if(!p||p.length<4){showLoginError("Password must be at least 4 characters.");return}let users=getUsers();if(loginMode==='signup'){if(users[u.toLowerCase()]){showLoginError("Username '"+u+"' already exists. Please Login.");return}users[u.toLowerCase()]={name:u,pass:p};saveUsers(users);showLoginSuccess("Account Created for "+u+". Logging in...");setTimeout(()=>{loginAs(u)},400);return}else{let acc=users[u.toLowerCase()];if(!acc){showLoginError("User '"+u+"' not found. Please Create Account first.");return}if(acc.pass!==p){showLoginError("Wrong Password. Please try again.");return}loginAs(acc.name);}}
+function userKeyFor(name){return 'aging_data_'+name.toLowerCase()}
+function loginAs(name){currentUser=name;sessionStorage.setItem('aging_current_user',name);setUserEverywhere();document.getElementById('loginOverlay').classList.add('hidden');document.getElementById('loginPass').value="";loadAll();render();renderInvoices();calcPreview();document.getElementById('addMsg').textContent="Welcome. Your Saved Data Loaded.";}
+function doLogout(){saveAll();sessionStorage.removeItem('aging_current_user');currentUser="";companies=[];invoicesByCompany={};invoices=[];currentCompany=-1;editingInvoice=-1;document.getElementById('detailBox').classList.remove('open');document.getElementById('loginOverlay').classList.remove('hidden');document.getElementById('loginUser').value="";document.getElementById('loginPass').value="";refreshUserList();switchTab('login');}
+function toggleChangeBox(){let b=document.getElementById('changeBox');b.classList.toggle('show');document.getElementById('changeMsg').textContent="";}
+function doChangeLogin(){let oldP=document.getElementById('oldPass').value.trim();let newP=document.getElementById('newPass').value.trim();let users=getUsers();let acc=users[currentUser.toLowerCase()];if(!acc){document.getElementById('changeMsg').textContent="No Login found.";return}if(oldP!==acc.pass){document.getElementById('changeMsg').textContent="ERROR: Old Password is wrong.";document.getElementById('changeMsg').style.color="#dc2626";return}if(!newP||newP.length<4){document.getElementById('changeMsg').textContent="ERROR: New Password must be at least 4 characters.";document.getElementById('changeMsg').style.color="#dc2626";return}acc.pass=newP;users[currentUser.toLowerCase()]=acc;saveUsers(users);document.getElementById('changeMsg').textContent="Password Changed. Data will remain same.";document.getElementById('changeMsg').style.color="#065f46";document.getElementById('oldPass').value="";document.getElementById('newPass').value="";}
+function toggleDelete(){showDelete=!showDelete;let btn=document.getElementById('toggleDeleteBtn');btn.textContent=showDelete?"Hide Delete":"Show Delete";document.getElementById('deleteHint').textContent=showDelete?"Delete Shown - Press Delete and confirm again":"Delete Hidden - Press Show Delete";render();}
+let companies=[];let currentCompany=-1,invoices=[];let invoicesByCompany={};let pendingDelete=null,pendingTimer=null;let editingInvoice=-1;
+function addDays(dateStr,days){if(!dateStr)return"";let d=new Date(dateStr+"T00:00:00");d.setDate(d.getDate()+Number(days||0));return d.toISOString().slice(0,10);}
+function autoDueDate(){let invDate=document.getElementById('invDate').value;let dueDays=parseFloat(document.getElementById('dueDays').value);if(isNaN(dueDays))dueDays=30;if(invDate){document.getElementById('dueDate').value=addDays(invDate,dueDays);}calcPreview();}
+function syncDueDaysFromDates(){let invDate=document.getElementById('invDate').value;let dueDate=document.getElementById('dueDate').value;if(invDate&&dueDate){let diff=Math.round((new Date(dueDate+"T00:00:00")-new Date(invDate+"T00:00:00"))/(1000*60*60*24));if(!isNaN(diff)&&diff>=0)document.getElementById('dueDays').value=diff;}calcPreview();}
+function updatePrintDateTime(){let now=new Date();let dateStr=now.toLocaleDateString('en-GB',{day:'2-digit',month:'short',year:'numeric'}).replace(/ /g,'-');let timeStr=now.toLocaleTimeString('en-US',{hour:'2-digit',minute:'2-digit',hour12:true});let el=document.getElementById('printDateTime');if(el)el.textContent=dateStr+"  "+timeStr;let el2=document.getElementById('printDateTime2');if(el2)el2.textContent="Printed On: "+dateStr+" at "+timeStr;document.getElementById('today').textContent=now.toDateString();}
+window.addEventListener('beforeprint',updatePrintDateTime);
+function showError(msg){let b=document.getElementById('errorBar');b.textContent="ERROR: "+msg;b.classList.add('show');b.scrollIntoView({behavior:'smooth'});setTimeout(()=>{b.classList.remove('show')},5000)}
+function hideError(){document.getElementById('errorBar').classList.remove('show')}
+function isDuplicateCode(code,excludeIndex){let c=(code||'').trim().toLowerCase();if(!c)return false;return companies.some((comp,idx)=>idx!==excludeIndex&&(comp[2]||'').trim().toLowerCase()===c);}
+function findCompanyByCode(code){return companies.find(c=>(c[2]||'').trim().toLowerCase()===(code||'').trim().toLowerCase())}
+function showConfirmBar(msg){let b=document.getElementById('confirmBar');b.textContent=msg;b.classList.add('show')}
+function hideConfirmBar(){let b=document.getElementById('confirmBar');b.classList.remove('show')}
+function resetDeleteButtons(){let c=document.getElementById('clearAllBtn');if(c){c.classList.remove('btn-confirm');c.textContent='Clear My Data';}let ci=document.getElementById('clearInvBtn');if(ci){ci.classList.remove('btn-confirm');ci.textContent='Clear Invoices';}}
+function askConfirm(key,btn,confirmText,doDelete){if(pendingDelete===key){clearTimeout(pendingTimer);pendingDelete=null;hideConfirmBar();resetDeleteButtons();doDelete();return true;}else{pendingDelete=key;if(btn){btn.classList.add('btn-confirm');btn.textContent=confirmText;}showConfirmBar("Are you sure you want to delete? Click the same Delete button again. Otherwise it will cancel in 5 seconds.");clearTimeout(pendingTimer);pendingTimer=setTimeout(()=>{pendingDelete=null;hideConfirmBar();resetDeleteButtons();render();renderInvoices();},5000);return false;}}
+let clearAllTimer=null;
+function showClearAllConfirm(){let b=document.getElementById('clearAllBar');b.classList.add('show');document.getElementById('clearAllBar').scrollIntoView({behavior:'smooth'});clearTimeout(clearAllTimer);clearAllTimer=setTimeout(()=>{hideClearAllConfirm()},10000)}
+function hideClearAllConfirm(){let b=document.getElementById('clearAllBar');b.classList.remove('show');clearTimeout(clearAllTimer)}
+function doClearAllNow(){hideClearAllConfirm();companies=[];invoicesByCompany={};invoices=[];currentCompany=-1;editingInvoice=-1;cancelEditInvoice();try{localStorage.removeItem(userKey());}catch(e){}render();renderInvoices();document.getElementById('detailBox').classList.remove('open');document.getElementById('addMsg').textContent="All Data Deleted - Now Blank"}
+function saveAll(){if(!currentUser)return;try{localStorage.setItem(userKey(),JSON.stringify({companies,invoicesByCompany,stmtDate:document.getElementById('stmtDate').value||'',dueDays:document.getElementById('dueDays').value||'30',showUsername:false}));}catch(e){}}
+function loadAll(){companies=[];invoicesByCompany={};invoices=[];currentCompany=-1;if(!currentUser)return;try{let raw=localStorage.getItem(userKey());if(raw){let d=JSON.parse(raw);companies=(d.companies||[]).map(comp=>[comp[0]||'',Number(comp[1]||0),comp[2]||'']);invoicesByCompany=d.invoicesByCompany||{};if(d.stmtDate)document.getElementById('stmtDate').value=d.stmtDate;if(d.dueDays)document.getElementById('dueDays').value=d.dueDays;}}catch(e){companies=[];invoicesByCompany={}}}
+function companyKey(i){return companies[i]?companies[i][0]:''}
+function syncCurrentInvoices(){if(currentCompany>=0){invoicesByCompany[companyKey(currentCompany)]=invoices;}}
+function fmt(n){return Number(n||0).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2})}
+function fmtDate(s){if(!s)return"-";let d=new Date(s+"T00:00:00");return d.toLocaleDateString('en-GB',{day:'2-digit',month:'short',year:'numeric'}).replace(/ /g,'-')}
+function getStmtDate(){return document.getElementById('stmtDate').value||new Date().toISOString().slice(0,10)}
+function daysOverdue(dueStr){if(!dueStr)return 0;let stmt=new Date(getStmtDate()+"T00:00:00");let due=new Date(dueStr+"T00:00:00");return Math.max(0,Math.floor((stmt-due)/(1000*60*60*24)))}
+function getCompanyDueDate(companyName){let list=invoicesByCompany[companyName]||[];if(!list.length)return"";let latest=list.reduce((a,b)=>(a.due||'')>(b.due||'')?a:b);return latest.due||"";}
+function getTotalDaysOverdue(){let total=0;Object.keys(invoicesByCompany).forEach(name=>{(invoicesByCompany[name]||[]).forEach(r=>{total+=daysOverdue(r.due);});});return total;}
+function getNextDue(){let all=[];Object.keys(invoicesByCompany).forEach(name=>{(invoicesByCompany[name]||[]).forEach(r=>{let out=(r.amt||0)-(r.paid||0);if(out>0&&r.due)all.push({name,due:r.due,out,days:daysOverdue(r.due)});});});if(!all.length)return null;all.sort((a,b)=>a.due.localeCompare(b.due));return all[0];}
+function setBar(id,value,maxAbs){let bar=document.getElementById(id);if(!bar)return;let max=Math.max(1,Math.abs(maxAbs||value||1));let pct=Math.max(4,Math.min(100,Math.abs(value)/max*100));bar.style.width=pct+'%';}
+function render(){let q=(document.getElementById('search').value||'').toLowerCase();let list=companies.map((c,i)=>({c,i})).filter(o=>(o.c[0]+' '+(o.c[2]||'')).toLowerCase().includes(q));let html='',total=0,max=0,maxName='-',maxCode='',zeroNames=[];list.forEach((o,idx)=>{let name=o.c[0],bal=o.c[1],code=o.c[2]||'';total+=bal;if(bal>max){max=bal;maxName=name;maxCode=code}if(bal===0)zeroNames.push(name);let status=bal===0?'<span class="badge b-green">PAID</span>':bal>1000000?'<span class="badge b-red">HIGH DUE</span>':bal>100000?'<span class="badge b-orange">MEDIUM</span>':'<span class="badge b-yellow">LOW DUE</span>';let isPending=pendingDelete==='company-'+o.i;let actionCell=showDelete?`<button class="btn btn-red btn-small ${isPending?'btn-confirm':''}" onclick="confirmDelCompany(${o.i},this)">${isPending?'Sure? Click Again':'Delete'}</button>`:`<span style="color:#94a3b8;font-size:11px">-</span>`;html+=`<tr><td class="left-col company-name" style="cursor:pointer" onclick="openDetail(${o.i})"><span class="arrow">➡</span>${name}</td><td class="center-col"><span class="code-badge">${code||'-'}</span></td><td class="num">${fmt(bal)}</td><td class="status-col">${status}</td><td class="action-col">${actionCell}</td></tr>`});document.getElementById('tbody').innerHTML=html;document.getElementById('emptyMsg').style.display=list.length?'none':'block';document.getElementById('grandTotal').textContent=fmt(total);let totalDays=getTotalDaysOverdue();let nextDue=getNextDue();document.getElementById('kCount').textContent=list.length;document.getElementById('kCountSub').textContent=list.length?list.map(o=>o.c[0]).slice(0,3).join(", ")+(list.length>3?" + "+(list.length-3)+" more":""):"No companies yet";document.getElementById('kTotal').textContent=fmt(total);document.getElementById('kTotalSub').textContent=list.length?"Total of "+list.length+" companies":"Total of all balances";if(list.length&&max>0){document.getElementById('kMaxName').textContent=maxName;document.getElementById('kMax').textContent=fmt(max);let due=getCompanyDueDate(maxName);document.getElementById('kMaxSub').textContent=(maxCode?"Code: "+maxCode+" | ":"")+(due?"Due Date: "+fmtDate(due):"Highest balance company");}else{document.getElementById('kMaxName').textContent='-';document.getElementById('kMax').textContent='-';document.getElementById('kMaxSub').textContent='Highest balance company';}document.getElementById('kZero').textContent=zeroNames.length;document.getElementById('kZeroNames').textContent=zeroNames.length?zeroNames.slice(0,3).join(", ")+(zeroNames.length>3?" + "+(zeroNames.length-3)+" more":""):"No zero balance company";document.getElementById('kDays').textContent=totalDays+" Days";document.getElementById('kDaysSub').textContent=totalDays===0?"No overdue invoices - All on time":"Total overdue days of all invoices";if(nextDue){document.getElementById('kDueName').textContent=nextDue.name;document.getElementById('kDueDate').textContent=fmt(nextDue.out);document.getElementById('kDueSub').textContent=fmtDate(nextDue.due)+" | "+(nextDue.days>0?"Overdue: "+nextDue.days+" Days":"Due in future - Not overdue yet");}else{document.getElementById('kDueName').textContent='-';document.getElementById('kDueDate').textContent='-';document.getElementById('kDueSub').textContent='No due invoice found';}let maxAbs=Math.max(Math.abs(total),Math.abs(max),list.length,zeroNames.length,totalDays,nextDue?nextDue.out:0,1);setBar('bar1',list.length,Math.max(10,list.length));setBar('bar2',total,maxAbs);setBar('bar3',max,maxAbs);setBar('bar4',zeroNames.length,Math.max(10,list.length));setBar('bar5',totalDays,Math.max(30,totalDays));setBar('bar6',nextDue?nextDue.out:0,maxAbs);document.getElementById('today').textContent=new Date().toDateString();saveAll();}
+function addCompany(){let n=document.getElementById('newName').value.trim();let code=document.getElementById('newCode').value.trim();let b=parseFloat(document.getElementById('newBal').value)||0;hideError();if(!n){showError("Please enter Company Name first.");return}if(!code){showError("Please enter Customer Code. Every Customer must have a UNIQUE Code.");document.getElementById('newCode').focus();return}if(isDuplicateCode(code,-1)){let dup=findCompanyByCode(code);showError("Duplicate Customer Code '"+code+"'. This Code is already used by '"+(dup?dup[0]:'')+"'. Please use a different Code for '"+n+"'. Company NOT added.");document.getElementById('addMsg').textContent="ERROR: Duplicate Code - Not Added";document.getElementById('newCode').focus();return}companies.unshift([n,b,code]);invoicesByCompany[n]=[];document.getElementById('newName').value="";document.getElementById('newCode').value="";document.getElementById('newBal').value="";document.getElementById('addMsg').textContent="Added and Saved: "+n+" ("+code+")";render();openDetail(0);}
+function confirmDelCompany(i,btn){askConfirm('company-'+i,btn,'Sure? Click Again',()=>{let name=companies[i][0];companies.splice(i,1);delete invoicesByCompany[name];if(currentCompany===i){currentCompany=-1;invoices=[];editingInvoice=-1;cancelEditInvoice();document.getElementById('detailBox').classList.remove('open');document.getElementById('custCodeDisplay').value=''}render();document.getElementById('addMsg').textContent="Deleted: "+name})}
+function confirmClearInvoices(btn){askConfirm('clear-inv',btn,'Sure? Click Again',()=>{if(currentCompany>=0){invoices=[];editingInvoice=-1;cancelEditInvoice();syncCurrentInvoices();companies[currentCompany][1]=0}renderInvoices();saveAll();render()})}
+function openDetail(i){currentCompany=i;cancelEditInvoice();let name=companies[i][0];let code=companies[i][2]||'';invoices=invoicesByCompany[name]?invoicesByCompany[name].map(x=>({...x})):[];document.getElementById('detailBox').classList.add('open');document.getElementById('dName').textContent=name;document.getElementById('dCode').textContent=code||"-";document.getElementById('custCodeDisplay').value=code||"";document.getElementById('dStmtDate').textContent=fmtDate(getStmtDate());renderInvoices();calcPreview();document.getElementById('detailBox').scrollIntoView({behavior:'smooth'});saveAll()}
+function closeDetail(){syncCurrentInvoices();saveAll();document.getElementById('detailBox').classList.remove('open')}
+function calcPreview(){if(!document.getElementById('dueDate').value&&document.getElementById('invDate').value){autoDueDate();return}let amt=parseFloat(document.getElementById('invAmt').value)||0;let paid=parseFloat(document.getElementById('paidAmt').value)||0;document.getElementById('prevOut').textContent=fmt(amt-paid);document.getElementById('prevDays').textContent=daysOverdue(document.getElementById('dueDate').value);document.getElementById('dStmtDate').textContent=fmtDate(getStmtDate());if(currentCompany>=0)document.getElementById('dCode').textContent=companies[currentCompany][2]||"-";}
+function editInvoice(idx){if(currentCompany<0)return;let r=invoices[idx];if(!r)return;editingInvoice=idx;document.getElementById('invNo').value=r.inv||'';document.getElementById('invDate').value=r.invDate||'';document.getElementById('dueDays').value=r.dueDays||30;document.getElementById('dueDate').value=r.due||'';document.getElementById('invAmt').value=r.amt;document.getElementById('paidAmt').value=r.paid;let btn=document.getElementById('addInvoiceBtn');btn.textContent="Update Invoice";btn.classList.add('btn-update');document.getElementById('cancelEditBtn').style.display='inline-block';let banner=document.getElementById('editBanner');banner.classList.add('show');document.getElementById('editBannerText').textContent=r.inv+" ("+fmtDate(r.invDate)+") - "+fmt(r.amt)+" AED";calcPreview();renderInvoices();window.scrollTo({top:0,behavior:'smooth'});document.querySelector('.add-box').scrollIntoView({behavior:'smooth'});}
+function cancelEditInvoice(){editingInvoice=-1;document.getElementById('invNo').value="";document.getElementById('invDate').value="";document.getElementById('dueDate').value="";document.getElementById('invAmt').value="";document.getElementById('paidAmt').value="";document.getElementById('dueDays').value="30";let btn=document.getElementById('addInvoiceBtn');btn.textContent="+ Add Invoice";btn.classList.remove('btn-update');document.getElementById('cancelEditBtn').style.display='none';document.getElementById('editBanner').classList.remove('show');calcPreview();renderInvoices();}
+function addInvoiceFromTop(){if(currentCompany<0){showError("Please add a Company in STEP 1 first, then select it.");return}if(!document.getElementById('dueDate').value&&document.getElementById('invDate').value){autoDueDate();}let inv=document.getElementById('invNo').value||"INV-";let invDate=document.getElementById('invDate').value||getStmtDate();let due=document.getElementById('dueDate').value||addDays(invDate,parseFloat(document.getElementById('dueDays').value)||30);let amt=parseFloat(document.getElementById('invAmt').value)||0;let paid=parseFloat(document.getElementById('paidAmt').value)||0;let dueDays=parseFloat(document.getElementById('dueDays').value)||30;if(editingInvoice>=0&&invoices[editingInvoice]){let oldInv=invoices[editingInvoice].inv;invoices[editingInvoice]={inv,invDate,due,amt,paid,dueDays};document.getElementById('addMsg').textContent="Updated Saved Invoice: "+oldInv+" to "+inv+" - Saved.";cancelEditInvoice();syncCurrentInvoices();renderInvoices();calcPreview();saveAll();render();return}invoices.push({inv,invDate,due,amt,paid,dueDays});syncCurrentInvoices();document.getElementById('invNo').value="";document.getElementById('invDate').value="";document.getElementById('dueDate').value="";document.getElementById('invAmt').value="";document.getElementById('paidAmt').value="";renderInvoices();calcPreview();saveAll();}
+function confirmDelInvoice(idx,btn){askConfirm('inv-'+idx,btn,'Sure? Click Again',()=>{invoices.splice(idx,1);if(editingInvoice===idx)cancelEditInvoice();syncCurrentInvoices();renderInvoices();saveAll()})}
+function renderInvoices(){let html='',tInv=0,tPaid=0,tOut=0,tDays=0,b=[0,0,0,0,0];invoices.forEach((r,idx)=>{let out=r.amt-r.paid;let d=daysOverdue(r.due);tInv+=r.amt;tPaid+=r.paid;tOut+=out;tDays+=d;let buckets=[0,0,0,0,0];if(d<=0)buckets[0]=out;else if(d<=30)buckets[1]=out;else if(d<=60)buckets[2]=out;else if(d<=90)buckets[3]=out;else buckets[4]=out;for(let k=0;k<5;k++)b[k]+=buckets[k];let isPending=pendingDelete==='inv-'+idx;let isEditing=editingInvoice===idx;let delCell=showDelete?`<button class="btn btn-red btn-small ${isPending?'btn-confirm':''}" onclick="confirmDelInvoice(${idx},this)">${isPending?'Sure?':'X'}</button>`:`<span style="color:#94a3b8;font-size:11px">-</span>`;html+=`<tr class="${isEditing?'editing-highlight':''}"><td>${r.inv}</td><td>${fmtDate(r.invDate)}</td><td>${fmtDate(r.due)}</td><td class="num">${fmt(r.amt)}</td><td class="num">${r.paid?fmt(r.paid):'-'}</td><td class="num" style="color:#dc2626;font-weight:800">${fmt(out)}</td><td>${d}</td><td class="${d<=0?'b-not':''}">${buckets[0]?fmt(buckets[0]):'-'}</td><td class="${d>0&&d<=30?'b-130':''}">${buckets[1]?fmt(buckets[1]):'-'}</td><td class="${d>30&&d<=60?'b-3160':''}">${buckets[2]?fmt(buckets[2]):'-'}</td><td class="${d>60&&d<=90?'b-6190':''}">${buckets[3]?fmt(buckets[3]):'-'}</td><td class="${d>90?'b-90':''}">${buckets[4]?fmt(buckets[4]):'-'}</td><td class="no-print"><button class="btn btn-edit btn-small" onclick="editInvoice(${idx})">${isEditing?'Editing...':'Edit'}</button></td><td class="no-print">${delCell}</td></tr>`});document.getElementById('invBody').innerHTML=html||'<tr><td colspan="14" style="text-align:center;padding:16px;color:#666">No Invoice Yet. Add your new entry from STEP 2 above. Data will stay saved.</td></tr>';document.getElementById('tInv').textContent=fmt(tInv);document.getElementById('tPaid').textContent=fmt(tPaid);document.getElementById('tOut').textContent=fmt(tOut);document.getElementById('tDays').textContent=tDays;document.getElementById('tB0').textContent=b[0]?fmt(b[0]):'-';document.getElementById('tB1').textContent=b[1]?fmt(b[1]):'-';document.getElementById('tB2').textContent=b[2]?fmt(b[2]):'-';document.getElementById('tB3').textContent=b[3]?fmt(b[3]):'-';document.getElementById('tB4').textContent=b[4]?fmt(b[4]):'-';document.getElementById('dTotalTop').textContent=fmt(tOut);if(currentCompany>=0&&invoices.length>0){companies[currentCompany][1]=tOut;render()}}
+function exportCSV(){let csv="Company Name,Customer Code,Balance Due (AED)\n"+companies.map(c=>`"${c[0]}","${c[2]||''}",${c[1]}`).join("\n");let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));a.download='Customer_Aging_Statement.csv';a.click()}
+function doPrint(){updatePrintDateTime();window.print()}
+refreshUserList();
+let savedSession=sessionStorage.getItem('aging_current_user');
+if(savedSession&&getUsers()[savedSession.toLowerCase()]){loginAs(getUsers()[savedSession.toLowerCase()].name);}else{document.getElementById('loginOverlay').classList.remove('hidden');}
+updatePrintDateTime();
+</script></body></html>
